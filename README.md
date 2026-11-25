@@ -1,0 +1,1 @@
+App para ver cual subnormal de los primos paga cavez que quedamos
