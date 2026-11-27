@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 
 type Payment = {
@@ -12,6 +13,7 @@ type Payment = {
 type Data = { people: string[]; history: Payment[] };
 
 const STORAGE_KEY = "quien-paga-v1";
+export const FORCED_KEY = "quien-paga-shhh";
 const DEFAULT_PEOPLE = [
   'Tay', 'Tieso', 'Chorla', 'Buba', 'Gongs', 'Pity', 'Bily', 'Zamora'
 ];
@@ -159,7 +161,10 @@ export default function WhoPays() {
     setSpinning(true);
     setResult("");
 
-    const winner = randomInt(n);
+    // Si hay un nombre fijado en /shhh y está en la ruleta, sale ese
+    const forced = (localStorage.getItem(FORCED_KEY) ?? "").trim().toLowerCase();
+    const forcedIndex = forced ? snapshot.findIndex((p) => p.toLowerCase() === forced) : -1;
+    const winner = forcedIndex >= 0 ? forcedIndex : randomInt(n);
     const arc = TAU / n;
     // El puntero está arriba (-π/2): colocamos el centro del sector ganador
     // (con algo de variación) bajo él, tras varias vueltas completas.
@@ -266,7 +271,7 @@ export default function WhoPays() {
       </section>
 
       <section className="panel">
-        <h2>Resumen</h2>
+        <h2><Link href="/shhh" className="stealth-link">Resumen</Link></h2>
         <table className="stats">
           <thead>
             <tr><th>Persona</th><th>Veces</th><th>Total</th></tr>
